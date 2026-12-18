@@ -1,0 +1,11 @@
+{
+  "name": "mr-biriyaniwala",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node start.mjs",
+    "dev": "node server.mjs",
+    "test": "node --test server/domain.test.mjs"
+  }
+}
