@@ -227,6 +227,10 @@ For every feature, deploy the included Node server behind HTTPS with a persisten
 
 Run **one Node process per data directory**. Menu and reservation data persist across restarts; owner sessions do not.
 
+### Vercel (static)
+
+`vercel.json` deploys the static site: import the GitHub repo at `https://vercel.com/new`. The build (`scripts/build-static.mjs`) copies only the public files into `public/`, so server code, docs and `admin.html` are not served. Vercel cannot run `server.mjs` unchanged, because its functions do not keep files or memory between requests, so the owner dashboard and reservations need the Node server (see Render).
+
 ### Render
 
 `render.yaml` deploys the Node server on Render's free plan: open `https://render.com/deploy?repo=https://github.com/asifaslamibu/mr-biriyaniwala`. `start.mjs` sets `PUBLIC_URL` from Render's own URL and binds `0.0.0.0`. Render generates `ADMIN_PASSWORD`; read it under the service's **Environment** tab. The free plan has no disk, so menu edits and reservations are lost on every restart or redeploy, and the service sleeps after 15 idle minutes. For real use, switch to a paid plan, add a disk and set `DATA_DIR` to its mount path.
